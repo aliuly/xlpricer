@@ -376,7 +376,10 @@ const COMPUTE_COLS: (number|ColumnDef)[] = [
     formula: [
 	'=IF({#f_evs_id}="","",',
               'INDEX({PRICES_TABLE},{#f_evs_id},{cm_priceAmount})',
-        ')'
+        ')',
+      '*IF(',
+        'AND(LEFT({#f_desc},10)="Database: ",ISNUMBER(SEARCH(" HA ",{#f_desc})))',
+      ',2,1)',
     ],
   },
   {
@@ -766,11 +769,14 @@ function  wsInflationHdr(
     `${ws.name}!!SETUP`,
     `${sheetRef(ws.name)}!${colToName(colloffs, true)}:${colToName(colloffs, true)}`
   )
+  // Normally we would do things using "$" absolute references, but for this
+  // one, we need to make them "relative" which makes it easier for users to
+  // add years in the overview tab.
   for (let c=1; c <= years; c++) {
-    def(refMap, `${ws.name}!YEAR_${c}`, colToName(c+colloffs, true, ws.name))
+    def(refMap, `${ws.name}!YEAR_${c}`, colToName(c+colloffs, false, ws.name))
     def(refMap,
       `${ws.name}!!YEAR_${c}`,
-      `${sheetRef(ws.name)}!${colToName(c+colloffs, true)}:${colToName(c+colloffs, true)}`
+      `${sheetRef(ws.name)}!${colToName(c+colloffs, false)}:${colToName(c+colloffs, false)}`
     )
   }
 }

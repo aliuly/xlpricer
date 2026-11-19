@@ -317,7 +317,7 @@ function wsYearlyGroup(
 	      {
 		...refMap, ...myMap,
 		year: rowcolToCell(year_row, c, true, false),
-		setup: rowcolToCell(r, left+2),
+		setup: rowcolToCell(r, left+2, false, true),
 		monthly: rowcolToCell(r, left+y+2),
 		m: rowcolToCell(month_row, c, true, false),
 		r: rowcolToCell(rampup_row, c, true, false),

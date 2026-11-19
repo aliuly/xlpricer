@@ -30,10 +30,16 @@
     "@unocss/vite": "^66.7.3",
     "@vitejs/plugin-react": "^6.0.2",
     "oxlint": "^1.69.0",
+    "tree-sitter": "^0.25.1",
+    "tree-sitter-vba": "^0.14.5",
     "tsx": "^4.23.13",
     "typescript": "~6.0.2",
     "unocss": "^66.7.3",
     "vite": "^8.1.0",
     "vitest": "^5.0.1"
+  },
+  "allowScripts": {
+    "tree-sitter@0.25.1": true,
+    "tree-sitter-vba@0.14.5": true
   }
 }

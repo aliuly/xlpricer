@@ -7,7 +7,7 @@ VBA_TEMPLATE = ../public/vba/template.xlsm
 
 .DEFAULT_GOAL := build
 
-.PHONY: help build clean test
+.PHONY: help build clean test check
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## ' Makefile | sort | \
@@ -18,6 +18,9 @@ clean:  ## Clean build
 
 test: ## Run vbabb unit tests
 	./pys.sh test_vbabb.py
+
+check: ## VBA syntax check (tree-sitter)
+	node check-vba.mjs
 
 build: $(VBA_TEMPLATE) ## Build VBA host workbook (public/vba/template.xlsm)
 

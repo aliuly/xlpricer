@@ -3,7 +3,7 @@ General
 $INFLATION,              %2,           , 	by script, Annual inflation rate
 Defaults
 $DEFAULT_REGION,         eu-de:REGIONS,,	by script, Default region
-$DEFAULT_EVS,            High I/O:EVS, ,	by script, Default EVS class
+$DEFAULT_EVS,            GP SSD:EVS,,	by script, Default EVS class
 $DEFAULT_BACKUP,         STD:BACKUP,   ,	by script, Default backup mode
 $DEFAULT_RXM,            R36M:RXM,     ,	by script, Default pricing model
 $DEFAULT_HOURS,          ={FT_HOURS},  ,	by script, Default operating hours

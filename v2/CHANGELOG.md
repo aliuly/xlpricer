@@ -20,6 +20,10 @@
     longer uses `={WK_HOURS}` for its volume (the assumption remains
     available but unused by default).
   - Workbook format version bumped to 2.1.0.
+  - Assumptions updating default EVS to GP SSD.
+  - Made overview formulas easier to include more years in calculations.
+  - Selecting an RDS HA instance doubles the storage price.
+  ***
 - 2.1:
   - Hypercompare export macro
   - Price Finder: new "Monthly" results column — hourly-billed rows

@@ -11,7 +11,7 @@ V1_OUTPUT ?= $(basename $(FILE))-v2.xlsx
 BASE ?= /
 
 
-.PHONY: help install ci dev build preview test pipeline duplicates v1 xlsx xlsm vba clean manifest test
+.PHONY: help install ci dev build preview test regen-test pipeline duplicates v1 xlsx xlsm vba clean manifest
 
 
 help: ## Show this help
@@ -25,8 +25,19 @@ node_modules: package.json
 lint: node_modules ## run linting
 	npm run lint
 
-test: node_modules ## run tests
+test: check-vba node_modules ## run tests
 	npm run test:run
+
+regen-test: node_modules ## Regenerate test snapshots after workbook/formula changes
+	@echo "Syncing assumptions fixture from public/assumptions.csv"
+	cp public/assumptions.csv tests/fixtures/assumptions.csv
+	npx vitest run -u
+	@echo
+	@echo "Snapshot changes (review before committing):"
+	git diff --stat -- tests/integration/__snapshots__ tests/fixtures/assumptions.csv
+
+check-vba: ## VBA syntax check (tree-sitter)
+	$(MAKE) -C vba check
 
 install: node_modules ## Install npm dependencies
 
