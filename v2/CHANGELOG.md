@@ -1,6 +1,6 @@
 # Versions
 
-- next:
+- 2.2 (2026-12-07):
   - v1 → v2 conversion: tiered group-level component descriptions
     automatically gain the price list's unit suffix (e.g. `Network:
     Internet Traffic Outbound` → `… (GiB)`) so they keep matching the
@@ -24,12 +24,10 @@
   - Made overview formulas easier to include more years in calculations.
   - Selecting an RDS HA instance doubles the storage price.
   - Fixed dedicated Load balancer units
-  ***
   - Added some preview services/prices
   - Switched overview from reserve% to elastic%.
   - Fixed ELB GB units to h
-  - Overview page has some formulas that make them easier to use.
-  
+  - Overview page has some formulas that make them easier to use.  
 - 2.1 (2026-10-15):
   - Hypercompare export macro
   - Price Finder: new "Monthly" results column — hourly-billed rows
