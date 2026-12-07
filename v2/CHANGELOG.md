@@ -11,7 +11,7 @@
     column (share of each group's monthly revenue priced on reserved
     `R*M` terms) and a **total w/rampup** row that applies the ramp-up
     multiplier to the yearly totals.
-  - ESA: corrected the revenue cell reference used in the uplift
+  - ESA: tweaked the revenue cell reference used in the uplift
     calculation.
   - BOM: future-price (inflation) formulas are wrapped in IFERROR so
     rows with missing pricing show 0 instead of an error.
@@ -23,8 +23,14 @@
   - Assumptions updating default EVS to GP SSD.
   - Made overview formulas easier to include more years in calculations.
   - Selecting an RDS HA instance doubles the storage price.
+  - Fixed dedicated Load balancer units
   ***
-- 2.1:
+  - Added some preview services/prices
+  - Switched overview from reserve% to elastic%.
+  - Fixed ELB GB units to h
+  - Overview page has some formulas that make them easier to use.
+  
+- 2.1 (2026-10-15):
   - Hypercompare export macro
   - Price Finder: new "Monthly" results column — hourly-billed rows
     (unit starting with "h") are scaled by the FT_HOURS assumption so
@@ -41,7 +47,7 @@
   - Add Components macro: the new tab's Volumes column now derives the
     pattern tab's name from its formulas, so adding tabs keeps working
     after a Components tab has been renamed.
-- 2.0.1:
+- 2.0.1 (2026-09-21):
   - New Price Finder tab: search the price list with cascading
     dropdowns and vCpu/RAM min/max boxes; results show Description,
     Region, vCpu, RAM, priceAmount, unit and R12/R24/R36.
@@ -57,7 +63,7 @@
   - Assumption/component editors: Enter or Tab on the last row
     appends a new empty row.
   - Fixes: various miscellaneous fixes.
-- 2.0.0: Rewrite to TypeScript
+- 2.0.0 (2026-09-16): Rewrite to TypeScript
   - refactor application into Single Page App.
   - spin off REST API query and caching to another project:
     https://github.com/aliuly/pipeline

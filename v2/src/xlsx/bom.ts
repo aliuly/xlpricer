@@ -600,6 +600,8 @@ function  wsSheetTotals(
       ['bom','props','total'],
   );
   def(refMap, `${ws.name}!TOTAL_MONTHLY`, rowcolToCell(r+1,c+1,true,true,ws.name));
+  def(refMap, `${ws.name}!!QTY`, `${ws.name}!\$${colToName(wsColumn('f_qty'))}:\$${colToName(wsColumn('f_qty'))}`);
+  def(refMap, `${ws.name}!!GROUPING`, `${ws.name}!\$${colToName(wsColumn('f_grouping'))}:\$${colToName(wsColumn('f_grouping'))}`);
 }
 
 /* ── Main components table ────────────────────────── */

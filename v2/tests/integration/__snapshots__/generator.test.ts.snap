@@ -5,6 +5,7 @@ exports[`generated workbook layout > snapshot: cells and formulas across all she
 A1 Yearly Overview
 B2 Yearly Prices
 M2 Monthly Prices
+W2 Groups
 B4 Year
 D4 2027
 E4 =D4+1
@@ -14,7 +15,7 @@ H4 =G4+1
 I4 =H4+1
 K4 Total
 M4 groups
-N4 Reserve%
+N4 elastic%
 O4 set-up
 P4 =TEXT(Components!AO5,"@")
 Q4 =TEXT(Components!AP5,"@")
@@ -22,6 +23,7 @@ R4 =TEXT(Components!AQ5,"@")
 S4 =TEXT(Components!AR5,"@")
 T4 =TEXT(Components!AS5,"@")
 U4 =TEXT(Components!AT5,"@")
+W4 =IFERROR(INDEX(_xlfn._xlws.FILTER(Components!$I:$I,LEFT(Components!$B:$B,6)="Total ",""),ROW(INDEX($A:$A,1):INDEX($A:$A,2))),"")
 B5 Months
 D5 12
 E5 12
@@ -48,7 +50,7 @@ O7 =O5-O6
 P7 =P5-P6
 B8 Per-Group Prices
 M8 Monthly Group Prices
-B10 Base Infrastructure
+B10 =_xlfn.XLOOKUP(1,(Components!$I:$I=M10)*(NOT(ISNUMBER(Components!$B:$B))),Components!$B:$B,"")
 D10 =IF($D$4=D$4,$O10+P10*D$5*D$6,IF($D$5>D$5,D$5*O10*D$6,(D$5-$D$5)*O10*D$6+($D$5)*P10*D$6))
 E10 =IF($D$4=E$4,$O10+Q10*E$5*E$6,IF($D$5>E$5,E$5*P10*E$6,(E$5-$D$5)*P10*E$6+($D$5)*Q10*E$6))
 F10 =IF($D$4=F$4,$O10+R10*F$5*F$6,IF($D$5>F$5,F$5*Q10*F$6,(F$5-$D$5)*Q10*F$6+($D$5)*R10*F$6))
@@ -57,7 +59,7 @@ H10 =IF($D$4=H$4,$O10+T10*H$5*H$6,IF($D$5>H$5,H$5*S10*H$6,(H$5-$D$5)*S10*H$6+($D
 I10 =IF($D$4=I$4,$O10+U10*I$5*I$6,IF($D$5>I$5,I$5*T10*I$6,(I$5-$D$5)*T10*I$6+($D$5)*U10*I$6))
 K10 =SUM(D10:I10)
 M10 base
-N10 =IF(P10=0,0,SUMIFS(Components!AO:AO,Components!$B:$B,"<>Total*",Components!$I:$I,"="&$M10,Components!$G:$G,"=R*M")/P10)
+N10 =IF(P10=0,0,SUMIFS(Components!AO:AO,Components!$B:$B,"<>Total*",Components!$I:$I,"="&$M10,Components!$G:$G,"<>R*M")/P10)
 O10 =SUMIFS(Components!$AN:$AN,Components!$B:$B,"<>Total*",Components!$I:$I,"="&$M10)
 P10 =SUMIFS(Components!AO:AO,Components!$B:$B,"<>Total*",Components!$I:$I,"="&$M10)
 Q10 =SUMIFS(Components!AP:AP,Components!$B:$B,"<>Total*",Components!$I:$I,"="&$M10)
@@ -65,7 +67,7 @@ R10 =SUMIFS(Components!AQ:AQ,Components!$B:$B,"<>Total*",Components!$I:$I,"="&$M
 S10 =SUMIFS(Components!AR:AR,Components!$B:$B,"<>Total*",Components!$I:$I,"="&$M10)
 T10 =SUMIFS(Components!AS:AS,Components!$B:$B,"<>Total*",Components!$I:$I,"="&$M10)
 U10 =SUMIFS(Components!AT:AT,Components!$B:$B,"<>Total*",Components!$I:$I,"="&$M10)
-B11 Compute
+B11 =_xlfn.XLOOKUP(1,(Components!$I:$I=M11)*(NOT(ISNUMBER(Components!$B:$B))),Components!$B:$B,"")
 D11 =IF($D$4=D$4,$O11+P11*D$5*D$6,IF($D$5>D$5,D$5*O11*D$6,(D$5-$D$5)*O11*D$6+($D$5)*P11*D$6))
 E11 =IF($D$4=E$4,$O11+Q11*E$5*E$6,IF($D$5>E$5,E$5*P11*E$6,(E$5-$D$5)*P11*E$6+($D$5)*Q11*E$6))
 F11 =IF($D$4=F$4,$O11+R11*F$5*F$6,IF($D$5>F$5,F$5*Q11*F$6,(F$5-$D$5)*Q11*F$6+($D$5)*R11*F$6))
@@ -74,7 +76,7 @@ H11 =IF($D$4=H$4,$O11+T11*H$5*H$6,IF($D$5>H$5,H$5*S11*H$6,(H$5-$D$5)*S11*H$6+($D
 I11 =IF($D$4=I$4,$O11+U11*I$5*I$6,IF($D$5>I$5,I$5*T11*I$6,(I$5-$D$5)*T11*I$6+($D$5)*U11*I$6))
 K11 =SUM(D11:I11)
 M11 com
-N11 =IF(P11=0,0,SUMIFS(Components!AO:AO,Components!$B:$B,"<>Total*",Components!$I:$I,"="&$M11,Components!$G:$G,"=R*M")/P11)
+N11 =IF(P11=0,0,SUMIFS(Components!AO:AO,Components!$B:$B,"<>Total*",Components!$I:$I,"="&$M11,Components!$G:$G,"<>R*M")/P11)
 O11 =SUMIFS(Components!$AN:$AN,Components!$B:$B,"<>Total*",Components!$I:$I,"="&$M11)
 P11 =SUMIFS(Components!AO:AO,Components!$B:$B,"<>Total*",Components!$I:$I,"="&$M11)
 Q11 =SUMIFS(Components!AP:AP,Components!$B:$B,"<>Total*",Components!$I:$I,"="&$M11)
@@ -99,14 +101,6 @@ R13 =SUM(R10:R12)
 S13 =SUM(S10:S12)
 T13 =SUM(T10:T12)
 U13 =SUM(U10:U12)
-M14 total w/rampup
-O14 =O13*C6
-P14 =P13*D6
-Q14 =Q13*E6
-R14 =R13*F6
-S14 =S13*G6
-T14 =T13*H6
-U14 =U13*I6
 A15 Links for more information
 B16 {"text":"T-Cloud Public","hyperlink":"https://www.t-cloud-public.com/en"}
 C16 {"text":"SD","hyperlink":"https://www.t-cloud-public.com/_Resources/Persistent/b/0/d/f/b0dfef8ef4f2619e75390ffd9cc5ccdebc51faa1/open-telekom-cloud-servicedescription.pdf"}
@@ -114,12 +108,12 @@ B17 {"text":"Managed Services","hyperlink":"https://www.t-cloud-public.com/en/pr
 C17 {"text":"SD","hyperlink":"https://www.t-cloud-public.com/service-description-managed"}
 B20 Enterprise Support Agreement
 B21 Uplift
-D21 =IF(ESA!$C$7="Y",IF(P14>ESA!$G$11,ESA!$H$12,IF(P14>ESA!$G$10,ESA!$H$11,IF(P14>ESA!$G$9,ESA!$H$10,IF(P14>ESA!$G$8,ESA!$H$9,ESA!$H$8)))),0)
-E21 =IF(ESA!$C$7="Y",IF(Q14>ESA!$G$11,ESA!$H$12,IF(Q14>ESA!$G$10,ESA!$H$11,IF(Q14>ESA!$G$9,ESA!$H$10,IF(Q14>ESA!$G$8,ESA!$H$9,ESA!$H$8)))),0)
-F21 =IF(ESA!$C$7="Y",IF(R14>ESA!$G$11,ESA!$H$12,IF(R14>ESA!$G$10,ESA!$H$11,IF(R14>ESA!$G$9,ESA!$H$10,IF(R14>ESA!$G$8,ESA!$H$9,ESA!$H$8)))),0)
-G21 =IF(ESA!$C$7="Y",IF(S14>ESA!$G$11,ESA!$H$12,IF(S14>ESA!$G$10,ESA!$H$11,IF(S14>ESA!$G$9,ESA!$H$10,IF(S14>ESA!$G$8,ESA!$H$9,ESA!$H$8)))),0)
-H21 =IF(ESA!$C$7="Y",IF(T14>ESA!$G$11,ESA!$H$12,IF(T14>ESA!$G$10,ESA!$H$11,IF(T14>ESA!$G$9,ESA!$H$10,IF(T14>ESA!$G$8,ESA!$H$9,ESA!$H$8)))),0)
-I21 =IF(ESA!$C$7="Y",IF(U14>ESA!$G$11,ESA!$H$12,IF(U14>ESA!$G$10,ESA!$H$11,IF(U14>ESA!$G$9,ESA!$H$10,IF(U14>ESA!$G$8,ESA!$H$9,ESA!$H$8)))),0)
+D21 =IF(ESA!$C$7="Y",IF(IFERROR(D$13/D$5, 0)>ESA!$G$11,ESA!$H$12,IF(IFERROR(D$13/D$5, 0)>ESA!$G$10,ESA!$H$11,IF(IFERROR(D$13/D$5, 0)>ESA!$G$9,ESA!$H$10,IF(IFERROR(D$13/D$5, 0)>ESA!$G$8,ESA!$H$9,ESA!$H$8)))),0)
+E21 =IF(ESA!$C$7="Y",IF(IFERROR(E$13/E$5, 0)>ESA!$G$11,ESA!$H$12,IF(IFERROR(E$13/E$5, 0)>ESA!$G$10,ESA!$H$11,IF(IFERROR(E$13/E$5, 0)>ESA!$G$9,ESA!$H$10,IF(IFERROR(E$13/E$5, 0)>ESA!$G$8,ESA!$H$9,ESA!$H$8)))),0)
+F21 =IF(ESA!$C$7="Y",IF(IFERROR(F$13/F$5, 0)>ESA!$G$11,ESA!$H$12,IF(IFERROR(F$13/F$5, 0)>ESA!$G$10,ESA!$H$11,IF(IFERROR(F$13/F$5, 0)>ESA!$G$9,ESA!$H$10,IF(IFERROR(F$13/F$5, 0)>ESA!$G$8,ESA!$H$9,ESA!$H$8)))),0)
+G21 =IF(ESA!$C$7="Y",IF(IFERROR(G$13/G$5, 0)>ESA!$G$11,ESA!$H$12,IF(IFERROR(G$13/G$5, 0)>ESA!$G$10,ESA!$H$11,IF(IFERROR(G$13/G$5, 0)>ESA!$G$9,ESA!$H$10,IF(IFERROR(G$13/G$5, 0)>ESA!$G$8,ESA!$H$9,ESA!$H$8)))),0)
+H21 =IF(ESA!$C$7="Y",IF(IFERROR(H$13/H$5, 0)>ESA!$G$11,ESA!$H$12,IF(IFERROR(H$13/H$5, 0)>ESA!$G$10,ESA!$H$11,IF(IFERROR(H$13/H$5, 0)>ESA!$G$9,ESA!$H$10,IF(IFERROR(H$13/H$5, 0)>ESA!$G$8,ESA!$H$9,ESA!$H$8)))),0)
+I21 =IF(ESA!$C$7="Y",IF(IFERROR(I$13/I$5, 0)>ESA!$G$11,ESA!$H$12,IF(IFERROR(I$13/I$5, 0)>ESA!$G$10,ESA!$H$11,IF(IFERROR(I$13/I$5, 0)>ESA!$G$9,ESA!$H$10,IF(IFERROR(I$13/I$5, 0)>ESA!$G$8,ESA!$H$9,ESA!$H$8)))),0)
 B22 Fixed Charge
 D22 =ESA!$D$12*D$5*(1+Assumptions!$D$5)^(D$4-$D$4)
 E22 =ESA!$D$12*E$5*(1+Assumptions!$D$5)^(E$4-$D$4)

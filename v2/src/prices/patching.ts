@@ -357,6 +357,17 @@ const PATCHES: PatchDef[] = [
       return true;
     },
   },
+  // -- Fix 
+  {
+  	name: 'ELB in GBs',
+  	description: 'Correct Elastic Load Balancer that use GB for units',
+  	apply(rec, x) {
+  	  if (rec[x.productId] != 'ELASTIC LOAD BALANCE' || rec[x.unit] != 'GB') return false;
+  	  // console.log(rec[x.productId],rec[x.unit]);
+  	  rec[x.unit] = 'h';
+  	  return true;
+  	}
+  }
 
 ];
 

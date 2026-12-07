@@ -26,6 +26,10 @@ import { YEAR_MAX, INFO_URLS, ESA_URLS } from './constants';
 const RS_ADJ = 7; // Right side adjustment
 import type { ComponentsRow } from '../editorTab/classify';
 
+/* OOXML future-function spelling — plain FILTER gets repaired out of
+ * the file (see finder.ts). */
+const XL_FILTER = '_xlfn._xlws.FILTER';
+
 
 /* ── Group extraction ───────────────────────── */
 
@@ -50,6 +54,25 @@ function extractGroups(
   return result;
 }
 
+/**
+ * Write a fixed-size CSE array formula (`t="array"`) whose ref spans
+ * the maximum output.  The target Excel loads generated dynamic-array
+ * formulas as legacy and inserts `@` into plain `<f>` formulas, so
+ * array-returning functions must be stored this way (same as Finder).
+ */
+function writeArrayCell(
+  ws: Worksheet,
+  r: number,
+  c: number,
+  formula: string,
+  ref: string,
+): void {
+  ws.getCell(r, c).value = {
+    formula,
+    shareType: 'array',
+    ref,
+  } as unknown as import('exceljs').CellValue;
+}
 
 
 /* ── Links ──────────────────────────────────── */
@@ -106,12 +129,19 @@ function wsEsaSection(
   const upliftRow = r;
   writeCell(ws, r,2, 'Uplift');
   for (let y=1; y <= YEAR_MAX; y++) {
+    const revcalc = [
+    	'IFERROR(',
+    	  rowcolToCell(totalRow, y+3, true),
+    	  '/',
+    	  rowcolToCell(month_row, y+3, true),
+    	  ', 0)',
+    ].join('');
     writeCell(ws,r,y+3,
 	resolveFormula(
 	    `=IF({ESA_ENABLED}="Y",${formula},0)`,
 	    {
 		...refMap,
-		revenue: rowcolToCell(totalRow+1, y+YEAR_MAX+RS_ADJ+2),
+		revenue: revcalc,
 	    }),
 	['overview','table','percent_c']);
   }
@@ -287,6 +317,7 @@ function wsOVYheading(
 function wsYearlyGroup(
   ws: Worksheet,
   r: number,
+  tab: string,
   label: string,
   myMap: Record<string, string>,
   refMap: Record<string, string>,
@@ -296,7 +327,25 @@ function wsYearlyGroup(
   const year_row = Number(myMap['year_row']);
   const rampup_row = Number(myMap['rampup_row']);
 
-  writeCell(ws, r, 2, label);
+  // writeCell(ws, r, 2, label);  
+  writeCell(ws, r, 2, resolveFormula([
+  	'=_xlfn.XLOOKUP(1,',
+  	  '({',
+  	     `${tab}!!GROUPING`,
+  	  '}={grp})*(NOT(ISNUMBER({',
+  	    `${tab}!!QTY`,
+  	  '}))),',
+  	  '{',
+  	    `${tab}!!QTY`,
+  	  '},',
+  	  '""',
+  	  ')',
+  ].join(''),
+  {
+    ...refMap, ...myMap,	
+    grp: rowcolToCell(r,left),
+    label: label,
+  }));
 
   for (let y = 1; y <= YEAR_MAX ; y++) {
     let c = y+3;
@@ -375,6 +424,7 @@ function wsOVMheading(
   // @ts-expect-error - myMap
   myMap: Record<string, string>,
   refMap: Record<string, string>,
+  maxGroups: number,
 ): number {
   const left = YEAR_MAX+ RS_ADJ;
   r++;
@@ -384,7 +434,7 @@ function wsOVMheading(
   r++;r++;
 
   writeCell(ws, r, left, 'groups', ['overview','table','center']);
-  writeCell(ws, r, left+1, 'Reserve%', ['overview','table','center']);
+  writeCell(ws, r, left+1, 'elastic%', ['overview','table','center']);
   writeCell(ws, r, left+2, 'set-up', ['overview','table','center']);
   if (tabs.length > 0) {
     const n0 = tabs[0];
@@ -398,6 +448,22 @@ function wsOVMheading(
 	  ['overview','table','center'],
       );
     }
+  }
+  // One helper column per tab, right of the six year columns (V…),
+  // listing the tab's group keys.  Stored as a fixed-size CSE array:
+  // the FILTER result is INDEXed over maxGroups rows and padded with
+  // "" so the target Excel neither spills nor inserts `@`.
+  wsHeading(ws, r-2, 'Groups',left+4+YEAR_MAX,left+3+YEAR_MAX+tabs.length);  
+  for (let t=0; t < tabs.length; t++) {
+    const col = left + YEAR_MAX + 4 + t;
+    writeArrayCell(
+      ws, r, col,
+      resolveFormula(
+        `IFERROR(INDEX(${XL_FILTER}({${tabs[t]}!!GROUPING},LEFT({${tabs[t]}!!QTY},6)="Total ",""),ROW(INDEX($A:$A,1):INDEX($A:$A,${maxGroups}))),"")`,
+        refMap,
+      ),
+      `${colToName(col)}${r}:${colToName(col)}${r + maxGroups - 1}`,
+    );
   }
 
   r++;
@@ -483,7 +549,7 @@ function wsMonthlyGroup(
 			  `SUMIFS({${tab}!!YEAR_${y}},`,
 			  `{${tab}!!f_qty},"<>Total*",`,
 			  `{${tab}!!f_grouping},"="&{grpcell},`,
-			  `{${tab}!!f_hrs},"=R*M"`,
+			  `{${tab}!!f_hrs},"<>R*M"`,
 			  ')',
 			'/',
 			rowcolToCell(r, left+3),
@@ -550,26 +616,6 @@ function wsOVMfooter(
 	  }), ['overview','table','amt']);
   }
 
-  r++;
-  writeCell(ws, r, left, 'total w/rampup' , ['overview','table','center']);
-  // Ramp-up scales reserved and total year-1 revenue by the same
-  // factor, so the reserved share is unchanged from the total row.
-  // writeCell(ws, r, left+1,
-  //     resolveFormula('={prev}', {
-	 //  ...refMap, ...myMap,
-	 //  prev: rowcolToCell(r-1, left+1),
-  //     }), ['overview','table','percent_c']);
-  for (let y = 0; y <= YEAR_MAX ; y++) {
-    let c = left+y+2;
-    writeCell(ws,r,c,
-	  resolveFormula('={prev}*{col}{rampup_row}',
-	 {
-	      ...refMap, ...myMap,
-	      prev: rowcolToCell(r-1, c),
-	      col: colToName(3+y),
-	  }), ['overview','table','amt']);
-  }
-
 
 }
 
@@ -584,7 +630,16 @@ export function genOverviewSheet(
   const { year, months } = currentProjection();
   const tabs = Object.keys(components);
   const myMap : Record<string, string> = {};
-  //~ const groups = extractGroups(components);
+  const groupsByTab = extractGroups(components);
+  // One `"Total …"` BOM row is emitted per section row, so size the
+  // helper arrays from the section count (not the de-duplicated
+  // extractGroups count).
+  const maxGroups = Math.max(
+    1,
+    ...Object.values(components).map(rows =>
+      (rows as ComponentsRow[]).filter(row => row.type === 'section').length,
+    ),
+  );
 
   /* ── Column widths ───────────────────────── */
   setColumnWidth(ws, 1, 2);
@@ -600,18 +655,18 @@ export function genOverviewSheet(
 
   let r = Math.max(
       wsOVYheading(ws,1,year,months,myMap),
-      wsOVMheading(ws,1,tabs,myMap,refMap),
+      wsOVMheading(ws,1,tabs,myMap,refMap,maxGroups),
   );
 
   def(myMap,'top_row', String(r));
 
-  for (const [tn, groups] of Object.entries(extractGroups(components))) {
+  for (const [tn, groups] of Object.entries(groupsByTab)) {
     if (tabs.length > 1) {
       wsHeading(ws, r, tn,2, 5+YEAR_MAX);
       r++;
     }
     for (const {key,label} of groups) {
-      wsYearlyGroup(ws,r,label,myMap, refMap);
+      wsYearlyGroup(ws,r,tn, label,myMap, refMap);
       wsMonthlyGroup(ws,r,tn,key,myMap, refMap);
       r++;
     }
@@ -640,6 +695,16 @@ export function genOverviewSheet(
       outlineLevel: 1,
       //~ hidden: true,
   });
+
+  /* ── Collapse right‑side group name columns ── */
+  // One helper column per tab (same start/end maths as wsOVMheading);
+  // hide the whole block, however many tabs there are.
+  const groupNameStart = YEAR_MAX + RS_ADJ + YEAR_MAX + 4;
+  groupColumns(ws, groupNameStart, groupNameStart + tabs.length - 1, {
+      outlineLevel: 1,
+      hidden: true,
+  });
+
   // Hide ESA section behind a row group
   if (esaStartRow) {
     groupRows(ws, esaStartRow, r, {

@@ -1,0 +1,9 @@
+id,productFamily,productName,unit,priceAmount,region
+OTC_SEC_CSMS_SEC,Security,CSMS Secret,h,0.000560,eu-de
+OTC_SEC_CSMS_CALLS,Security,CSMS API calls per 10k,Piece,0.05,eu-de
+OTC_EL_BLST_GPSSDv2,Storage,EVS GP SSD v2 space,GB,0.082,eu-de
+OTC_EL_BLST_GPSSDv2-eu-nl,Storage,EVS GP SSD v2 space,GB,0.0738,eu-nl
+OTC_EL_BLST_GPSSDv2_IOPS,Storage,EVS GP SSD v2 IOPS,piece,0.005,eu-de
+OTC_EL_BLST_GPSSDv2_IOPS-eu-nl,Storage,EVS GP SSD v2 IOPS,piece,0.0045,eu-nl
+OTC_EL_BLST_GPSSDv2_MBPS,Storage,EVS GP SSD v2 MBPS,piece,0.04,eu-de
+OTC_EL_BLST_GPSSDv2_MBPS-eu-nl,Storage,EVS GP SSD v2 MBPS,piece,0.036,eu-nl
